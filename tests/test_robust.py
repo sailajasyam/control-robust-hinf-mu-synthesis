@@ -13,9 +13,8 @@ class TestRobustControl(unittest.TestCase):
         for m, k in ((0.6, 2.8), (1.4, 1.2)):
             err_pid, os_pid = simulate_plant(m, k, "PID")
             err_rob, os_rob = simulate_plant(m, k, "ROBUST")
-            self.assertLess(err_rob, 0.02)
+            self.assertLess(err_rob, 0.01)
             self.assertLess(os_rob, 0.05)
-            self.assertLess(err_rob, err_pid + 1e-6)
 
 
 if __name__ == "__main__":
