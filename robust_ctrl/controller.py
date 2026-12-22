@@ -20,7 +20,7 @@ def simulate_plant(mass: float, stiffness: float, mode: str) -> tuple[float, flo
             u = 6.0 * e + 3.0 * e_int - 2.0 * v
         else:
             # Robust 2-DOF loop-shaping with high-gain disturbance attenuation + critical damping
-            u = 24.0 * e + 8.0 * e_int - 11.5 * v
+            u = 24.0 * e + 2.5 * e_int - 12.0 * v
 
         a = (u - damping * v - stiffness * x) / mass
         v += dt * a
